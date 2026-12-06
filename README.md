@@ -5,8 +5,9 @@
 The official index of [humanize](https://github.com/humanfia/humanize) flows: which flows
 there are, which versions of each, and the exact commit each version is.
 
-This repository holds no flow code. Each flow lives in a public GitHub repository of its own,
-and this index pins every released version of it to a commit, as
+This repository holds no flow code. Each flow lives in a public GitHub repository, Humanfia's
+together in [humanfia/flows](https://github.com/humanfia/flows), and this index pins every
+released version of it to a commit and a directory there, as
 [winget-pkgs](https://github.com/microsoft/winget-pkgs) does for winget.
 
 ## Table of Contents
@@ -25,7 +26,7 @@ lowercase:
 
 ```text
 flows/
-├── recursive_lean_prover/          a flow of Humanfia's, by name
+├── humanize1/                      a flow of Humanfia's, by name
 │   └── 0.1.0/                      a SemVer 2.0.0 version
 │       └── flow.yaml               where that version is
 └── alice/                          anybody else's: the owner of its repository
@@ -35,16 +36,14 @@ flows/
 ```
 
 ```yaml
-name: recursive_lean_prover
-version: 0.1.0
-description: Recursively plan, prove, compare, review and catalogue Lean theorems.
-repo: humanfia/recursive-lean-prover-flow
-ref: v0.1.0
-commit: 6cfb688a5a38b51965b641fed8ad7aa063ae197f
-subdir: recursive_lean_prover
+name: humanize1
+version: 0.2.0
+description: "PolyArch/humanize's gen-idea, gen-plan and RLCR loops as hmz flows: plan first, then build under review."
+repo: humanfia/flows
+ref: humanize1-v0.2.0
+commit: 59e1ff74f17bac8d31ccc41330f1115f6fa314a6
+subdir: humanize1
 license: Apache-2.0
-dependencies:
-  humanize1: ">=0.1.0,<0.2.0"
 ```
 
 hmz installs exactly `commit`, so a version means the same code for everybody, for good. A
@@ -52,7 +51,7 @@ published version is never edited: a change is a new version. Every field is des
 [CONTRIBUTING.md](CONTRIBUTING.md#the-manifest), and checked against
 [schema/flow.schema.json](schema/flow.schema.json).
 
-hmz calls each flow what its directory here says: `recursive_lean_prover`, `alice/kernel`, and
+hmz calls each flow what its directory here says: `ralph_loop`, `alice/kernel`, and
 `humanize1:rlcr` for a flow inside one. The flows of a flowverse you add yourself are
 `@<flowverse>/<flow>` and `@<flowverse>/<owner>/<flow>`.
 

@@ -85,7 +85,7 @@ happens after.
 - A flow's name is lowercase letters, digits and underscores, starting with a letter
   (`[a-z][a-z0-9_]*`), at most 64 characters. It is the `<flow>` directory and the manifest's
   `name`.
-- hmz calls a flow what its directory says: `aot` for a flow of Humanfia's, `octocat/my_review`
+- hmz calls a flow what its directory says: `ralph_loop` for a flow of Humanfia's, `octocat/my_review`
   for yours, and `octocat/my_review:strict` for one of the flows inside it. A flowverse that
   somebody adds to hmz themselves has its flows called `@<flowverse>/<flow>` and
   `@<flowverse>/<owner>/<flow>`.
