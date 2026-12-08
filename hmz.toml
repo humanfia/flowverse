@@ -1,0 +1,6 @@
+format = "0"
+type = "flowverse"
+name = "official"
+description = "Humanfia's official index of hmz flows."
+url = "git+https://github.com/humanfia/flowverse"
+flows = "verse"

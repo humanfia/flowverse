@@ -6,6 +6,17 @@ manifest that says where a released version of it is. Maintainers review it, CI 
 once it is merged every hmz can install it. A later version that changes nothing but where it
 is merges itself once CI passes.
 
+> [!NOTE]
+> hmz releases that read `hmz.toml` list this index through its root
+> [hmz.toml](hmz.toml) and the flow-refs under `verse/`, not through `flows/`. To list a flow
+> there, give it an `hmz.toml` in its own repository and add
+> `verse/<flow>/hmz.toml` here, a flow-ref
+> (`format = "0"`, `type = "flow-ref"`, `url = "git+https://github.com/<owner>/<repo>[#<dir>]"`);
+> its versions are then the repository's `v<semver>` or `<flow>-v<semver>` tags, and a new
+> version is a tag, with no pull request here. The `flows/` manifests this guide describes
+> are frozen for earlier hmz releases and take no new versions; see the
+> [README](README.md#background).
+
 How to write a flow is humanize's documentation:
 [Your first flow](https://humanfia.ai/humanize/weaver/writing-a-flow),
 [Testing a flow](https://humanfia.ai/humanize/weaver/testing-flows) and
