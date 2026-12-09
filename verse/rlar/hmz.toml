@@ -1,3 +1,6 @@
 format = "0"
-type = "flow-ref"
+type = "ref"
+
+[ref]
+of = "flow"
 url = "git+https://github.com/humanfia/flows#rlar"

@@ -8,10 +8,11 @@ is merges itself once CI passes.
 
 > [!NOTE]
 > hmz releases that read `hmz.toml` list this index through its root
-> [hmz.toml](hmz.toml) and the flow-refs under `verse/`, not through `flows/`. To list a flow
+> [hmz.toml](hmz.toml) and the refs under `verse/`, not through `flows/`. To list a flow
 > there, give it an `hmz.toml` in its own repository and add
-> `verse/<flow>/hmz.toml` here, a flow-ref
-> (`format = "0"`, `type = "flow-ref"`, `url = "git+https://github.com/<owner>/<repo>[#<dir>]"`);
+> `verse/<flow>/hmz.toml` here, a ref to it
+> (`format = "0"`, `type = "ref"`, and a `[ref]` table of `of = "flow"` and
+> `url = "git+https://github.com/<owner>/<repo>[#<dir>]"`);
 > its versions are then the repository's `v<semver>` or `<flow>-v<semver>` tags, and a new
 > version is a tag, with no pull request here. The `flows/` manifests this guide describes
 > are frozen for earlier hmz releases and take no new versions; see the
