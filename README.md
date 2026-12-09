@@ -7,7 +7,7 @@ there are, which versions of each, and the exact commit each version is.
 
 This repository holds no flow code. Each flow lives in a public GitHub repository, Humanfia's
 together in [humanfia/flows](https://github.com/humanfia/flows), and this index points at each
-by a flow-ref whose versions are that repository's tags. hmz pins the commit of the version
+by a ref to a flow, whose versions are that repository's tags. hmz pins the commit of the version
 it installs.
 
 ## Table of Contents
@@ -24,17 +24,20 @@ The index is kept in two layouts side by side, one for each generation of hmz:
 
 | Layout | Read by | Lists | Versions |
 | --- | --- | --- | --- |
-| [`hmz.toml`](hmz.toml) and [`verse/`](verse/) | hmz releases that read `hmz.toml` | one flow-ref per flow | the git tags of the flow's repository |
+| [`hmz.toml`](hmz.toml) and [`verse/`](verse/) | hmz releases that read `hmz.toml` | one ref per flow | the git tags of the flow's repository |
 | `flows/<flow>/<version>/flow.yaml` | earlier hmz releases | one manifest per version | the manifests |
 
 ### hmz.toml and verse/
 
 The root [hmz.toml](hmz.toml) says this repository is a flowverse and that its flows are under
-`verse/`. Each directory there holds a flow-ref, an `hmz.toml` naming where the flow is:
+`verse/`. Each directory there holds a ref to a flow, an `hmz.toml` naming where the flow is:
 
 ```toml
 format = "0"
-type = "flow-ref"
+type = "ref"
+
+[ref]
+of = "flow"
 url = "git+https://github.com/humanfia/flows#ralph_loop"
 ```
 
@@ -125,7 +128,7 @@ may be listed by name alone, or to `None` for anybody's.
 ## Contributing
 
 To list your flow, publish it in a repository of your own, with an `hmz.toml` describing it,
-and open a pull request adding a flow-ref to it at `verse/<flow>/hmz.toml`. Its versions are
+and open a pull request adding a ref to it at `verse/<flow>/hmz.toml`. Its versions are
 then your repository's tags, and a new version needs no pull request here.
 [CONTRIBUTING.md](CONTRIBUTING.md) also covers the frozen `flows/` manifests. Report a
 malicious flow privately, as [SECURITY.md](SECURITY.md) explains. Everyone taking part follows
