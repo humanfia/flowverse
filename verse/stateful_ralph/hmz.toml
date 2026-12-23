@@ -3,4 +3,4 @@ type = "ref"
 
 [ref]
 of = "flow"
-url = "git+https://github.com/humanfia/flows#stateful_ralph"
+url = "git+https://github.com/humanfia/basic-flows#stateful_ralph"
