@@ -3,6 +3,11 @@ __pycache__/
 .venv/
 .ruff_cache/
 
-# Operating system litter, which validation refuses inside flows/.
+# VitePress site artifacts.
+site/node_modules/
+site/.vitepress/cache/
+site/.vitepress/dist/
+
+# Operating system litter.
 .DS_Store
 Thumbs.db

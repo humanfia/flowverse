@@ -1,26 +1,17 @@
 <!--
-Adding a flow or a version of one? Tick every box below; CONTRIBUTING.md explains each:
+Adding a flow to Flowverse? Tick every box below; CONTRIBUTING.md explains each:
 https://github.com/humanfia/flowverse/blob/main/CONTRIBUTING.md
-Changing the index itself (schema, scripts, workflows, docs)? Delete the checklist and say what
-changes and why.
-
-A version of a flow already listed, newer than all of its others, that changes nothing but
-version, ref and commit is merged automatically once every check passes; anything else waits
-for a maintainer.
+Changing the index or site itself? Delete the checklist and say what changes and why.
 -->
 
 ## What this adds
 
-<!-- The flow, the version, and in a sentence what it does. For a new version: what changed. -->
+<!-- The flow name, repo URL, and a one-sentence summary of what it does. -->
 
 ## Checklist
 
-- [ ] This pull request adds exactly one version of one flow: `flows/<owner>/<flow>/<version>/flow.yaml`,
-      `<owner>` being the owner of the flow's repository, in lowercase.
-- [ ] I wrote the flow or maintain it, or its author agreed to it being listed.
-- [ ] The repository is public, and the version's tag is pushed.
-- [ ] `commit` is the full commit the tag points at.
-- [ ] I ran the flow with hmz at that commit, and its tests pass.
-- [ ] The repository has a license, and `license` names it.
-- [ ] `uv run .github/scripts/validate.py --base origin/main --network` passes.
+- [ ] This pull request adds `verse/<owner>/<flow>/hmz.toml` matching the repository's GitHub owner.
+- [ ] The upstream repository is public, has an `hmz.toml`, a `README.md`, and a `LICENSE`.
+- [ ] At least one SemVer tag (`v0.1.0` or `<subdir>-v0.1.0`) is pushed.
+- [ ] `uv run .github/scripts/validate.py` passes.
 - [ ] I read the [code of conduct](https://github.com/humanfia/.github/blob/main/CODE_OF_CONDUCT.md).
