@@ -21,7 +21,7 @@ type = "ref"
 
 [ref]
 of = "flow"
-url = "git+https://github.com/humanfia/flows#ralph_loop"
+url = "git+https://github.com/humanfia/basic-flows#ralph_loop"
 ```
 
 - **Humanfia flows** live directly at `verse/<flow>/hmz.toml` and are referenced as `<flow>`

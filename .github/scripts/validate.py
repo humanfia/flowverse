@@ -16,7 +16,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[2]
 VERSE = ROOT / "verse"
 OWNER = "humanfia"
-NAME = re.compile(r"[a-z][a-z0-9_]{0,63}")
+NAME = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 NAMESPACE = re.compile(r"[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}")
 GIT_URL = re.compile(
     r"^git\+https://github\.com/"
@@ -140,7 +140,8 @@ def check_verse(report: Report) -> int:
         if direct.exists():
             if not NAME.fullmatch(top.name):
                 report.error(
-                    rel(top), f"{top.name!r} is not a valid flow name ([a-z][a-z0-9_]*)"
+                    rel(top),
+                    f"{top.name!r} is not a valid flow name ([a-z][a-z0-9_-]*)",
                 )
                 continue
             if direct.is_symlink() or not direct.is_file():
@@ -177,7 +178,8 @@ def check_verse(report: Report) -> int:
                 continue
             if not NAME.fullmatch(sub.name):
                 report.error(
-                    rel(sub), f"{sub.name!r} is not a valid flow name ([a-z][a-z0-9_]*)"
+                    rel(sub),
+                    f"{sub.name!r} is not a valid flow name ([a-z][a-z0-9_-]*)",
                 )
                 continue
             toml_path = sub / "hmz.toml"
