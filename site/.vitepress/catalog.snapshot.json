@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T10:57:43.878Z",
+  "generatedAt": "2026-12-23T12:58:15.211Z",
   "flows": [
     {
       "id": "continue_loop",
@@ -40,7 +40,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "topics": [],
-      "updatedAt": "2026-12-23T10:57:16Z",
+      "updatedAt": "2026-12-23T10:58:01Z",
       "readme": "# continue_loop\n\nThe continue loop as an hmz flow: the task once, then \"continue\" in the same session until the budget is spent.\n\nOne agent, one session: the task is its first turn, and `continue` is every turn after it. It\nis the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → continue_loop** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@continue_loop-v0.2.0#continue_loop ...\n```\n\n## Usage\n\n```text\n❯ $continue_loop the task\n```\n\n```sh\nhmz exec -f continue_loop -a agent=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `agent` | nothing | Takes the task, then every `continue`. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe budget: the turn that finds it spent ends the run. A turn that fails ends the run with that\nfailure, once hmz has retried what could be retried.\n\n### Picking it up\n\nThere is nothing to pick up: a new run starts a new session on the task.\n\nAnother flow can call it by ref, `load(\"continue_loop\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `continue_loop/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `continue_loop-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
       "readmeDir": "continue_loop",
       "installCmd": "hmz flow install continue_loop",
@@ -92,6 +92,57 @@
       "runCmd": "hmz exec -f flame_chase \"your task\""
     },
     {
+      "id": "danus_flow",
+      "slug": "danus-flow",
+      "name": "Formal-Danus",
+      "description": "Formal-Danus: Lean 4 Fact-Graph mathematical reasoning swarm as Humanize flows backed by Seele.",
+      "summary": "Formal-Danus: Lean 4 Fact-Graph mathematical reasoning swarm as Humanize flows backed by Seele.",
+      "owner": "humanfia",
+      "repo": "danus-flow",
+      "repoUrl": "https://github.com/humanfia/danus-flow",
+      "subdir": "",
+      "official": true,
+      "latestVersion": "0.1.0",
+      "latestTag": "v0.1.0",
+      "ref": "v0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "tag": "v0.1.0",
+          "commit": "d31ff3aafccacef0b09032183b25abe3290a6b19",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "research",
+          "name": "Research Swarm",
+          "description": "MainAgent strategy loop and parallel Lean 4 worker swarm with content-addressed FactGraph and Seele kernel write gate.",
+          "function": "__init__:research"
+        },
+        {
+          "key": "write_paper",
+          "name": "Write Paper",
+          "description": "Isolated Author sub-flow rendering the verified FactGraph closure into a LaTeX manuscript citing exact Lean 4 certificates.",
+          "function": "__init__:write_paper"
+        },
+        {
+          "key": "human_summary",
+          "name": "Human Summary",
+          "description": "Isolated Summarizer sub-flow producing a clean mathematical summary with zero fact_id or swarm vocabulary leakage.",
+          "function": "__init__:human_summary"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-23T12:57:20Z",
+      "readme": "# danus-flow\n\n**Formal-Danus**: A Lean 4 Fact-Graph mathematical reasoning swarm implemented as standalone [Humanize](https://github.com/humanfia/humanize) (`hmz`) flows backed by **Seele** as the sole kernel-sound write gate.\n\n## Architecture\n\n- **`danus_flow:research`**: Runs the MainAgent strategy loop (`elaboration` + `master_guidance` + optional `oracle` + optional `Outworlder` steering) and a parallel `WorkerAgent` swarm (`asyncio.TaskGroup` + `Semaphore`, split across `effort=\"high\"` and `effort=\"xhigh\"`), persisting rounds across `resumable=True`.\n- **`danus_flow:write_paper`**: Isolated `AuthorAgent` sub-flow rendering the topological closure of verified facts into a LaTeX manuscript (`paper/main.tex`) citing exact Lean 4 theorem certificates (`Danus.F_<fact_id>.<theorem_name>`).\n- **`danus_flow:human_summary`**: Isolated `SummarizerAgent` sub-flow fed only the problem statement and scrubbed verified mathematics (zero `fact_id` or swarm vocabulary leakage) producing `reports/human_summary.md`.\n\n### Enforced Invariants\n\n1. **Strict role-gated separation of powers**:\n   - `WorkerAgent`: `(gm_add, gm_search, fact_submit, fact_search, seele_search)` — cannot `fact_revoke`.\n   - `MainAgent`: `(gm_add, gm_search, fact_search, fact_revoke, seele_search)` — structurally has no `fact_submit`.\n2. **Seele as sole truth gate**: `fact_submit` writes a content-addressed node (`sha256(problem_id + sorted(predecessors) + sorted(glossary) + normalized(statement, proof))[:16]`, excluding mutable `external_refs`) and Lean module `Danus/F_<fact_id>.lean` iff `seele build --json` succeeds with zero `sorry` and standard axioms only, and always logs a `verification` entry to `GlobalMemory`.\n3. **Cascade revocation**: `fact_revoke(fact_id)` archives the target fact and all transitive dependents into `fact_graph/_revoked/` and records each in `fact_graph/revocation_log.jsonl`.\n4. **Zero-config 4-tier Seele bootstrap** (`_seele/runtime.py`):\n   - **Tier 1 (`existing`)**: Connects directly to `params.seele_endpoint` or `SEELE_ENDPOINT`.\n   - **Tier 2 (`pool`)**: Acquires 1 manager + N worker nodes from `pools.seele_pool`.\n   - **Tier 3 (`node`)**: Starts manager + worker inside `envs.seele`.\n   - **Tier 4 (`local`)**: Starts ephemeral manager (`unix://` socket) + worker inside `workspace.derive_scratch(\"seele\")`.\n\n## Usage\n\n```bash\n# Run Formal-Danus research swarm (zero-config local Seele or SEELE_ENDPOINT)\nhmz run -f danus_flow:research \"Prove that every even integer > 2 ...\"\n\n# Generate a LaTeX paper citing exact Lean 4 certificates\nhmz run -f danus_flow:write_paper \"Prove that ...\"\n\n# Generate a clean human-readable mathematical summary\nhmz run -f danus_flow:human_summary \"Prove that ...\"\n```\n\n## Development\n\n```bash\nuv sync\nuv run ruff check .\nuv run ruff format --check .\nuv run pytest -q\n```\n\n## License\n\nApache-2.0 — see [LICENSE](LICENSE).\n",
+      "readmeDir": "",
+      "installCmd": "hmz flow install danus_flow",
+      "runCmd": "hmz exec -f danus_flow \"your task\""
+    },
+    {
       "id": "goal",
       "slug": "goal",
       "name": "Goal",
@@ -130,11 +181,80 @@
       "stars": 0,
       "license": "Apache-2.0",
       "topics": [],
-      "updatedAt": "2026-12-23T10:57:16Z",
+      "updatedAt": "2026-12-23T10:58:01Z",
       "readme": "# goal\n\nThe harness's own /goal as an hmz flow: the task set once as the agent's goal, worked until it is met or the budget is spent.\n\nOne turn, `/goal <task>`, in one session: the model keeps working until it says the goal is met.\nIt is the `goal` that [FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → goal** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@goal-v0.2.0#goal ...\n```\n\n## Usage\n\n```text\n❯ $goal the task\n```\n\n```sh\nhmz exec -f goal -a worker=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `worker` | `GoalCommandAgentMixin` | Pursues the goal. Only a harness with a goal command of its own can take the role. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe model saying the goal is met, or the budget being spent. A turn that fails ends the run with\nthat failure.\n\n### Picking it up\n\nThere is nothing to pick up: a new run sets the goal again in a new session.\n\nAnother flow can call it by ref, `load(\"goal\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `goal/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `goal-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
       "readmeDir": "goal",
       "installCmd": "hmz flow install goal",
       "runCmd": "hmz exec -f goal \"your task\""
+    },
+    {
+      "id": "merlean_flow",
+      "slug": "merlean-flow",
+      "name": "MerLean Flow",
+      "description": "MerLean 2.0 (Lite, Heavy, Paper-writing) as Humanize flows backed by Seele.",
+      "summary": "MerLean 2.0 (Lite, Heavy, Paper-writing) as Humanize flows backed by Seele.",
+      "owner": "humanfia",
+      "repo": "merlean-flow",
+      "repoUrl": "https://github.com/humanfia/merlean-flow",
+      "subdir": "",
+      "official": true,
+      "latestVersion": "1.0.0",
+      "latestTag": "v1.0.0",
+      "ref": "v1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "commit": "ae836c6e75fa15ccd160ce2f55f1adcd4b938c7a",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "lite",
+          "name": "MerLean Lite",
+          "description": "NL-first mathematical research with route scouting, adversarial skeptic debate, and targeted Seele Lean certificates up to SILVER.",
+          "function": "__init__:lite"
+        },
+        {
+          "key": "heavy",
+          "name": "MerLean Heavy",
+          "description": "Full MerLean 2.0 auto-research with faithful formalization, target freeze, multi-route portfolio racing, parallel compile-fix, cold-start audits, and GOLD gating.",
+          "function": "__init__:heavy"
+        },
+        {
+          "key": "prove",
+          "name": "MerLean Prove",
+          "description": "Fill sorry/admit obligations in existing Lean 4 files while preserving anchored theorem signatures and strict axiom policy.",
+          "function": "__init__:prove"
+        },
+        {
+          "key": "formalize",
+          "name": "MerLean Formalize",
+          "description": "Extract a supplied natural-language proof or paper into the plan store and close the full dependency cone in Lean 4 to GOLD.",
+          "function": "__init__:formalize"
+        },
+        {
+          "key": "translate",
+          "name": "MerLean Translate",
+          "description": "Statement-only Lean 4 translation with back-translation and vacuity auditing (explicitly unproved, no grade awarded).",
+          "function": "__init__:translate"
+        },
+        {
+          "key": "paper_writing",
+          "name": "MerLean Paper Writing",
+          "description": "Isolated manuscript composition, -vN refinement, and read-only audit preserving recorded research grades and declared conditions.",
+          "function": "__init__:paper_writing"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-23T12:57:16Z",
+      "readme": "# MerLean Flow (`humanfia/merlean-flow`)\n\nMerLean 2.0 (**Lite**, **Heavy**, **Prove**, **Formalize**, **Translate**, and **Paper-Writing**) packaged as standalone [Humanize](https://github.com/humanfia/humanize) flows (`hmz.toml`) backed by **Seele** for Lean 4 + Mathlib kernel verification and semantic search.\n\n## Flows (`hmz.toml`)\n\n| Entry | Description | Max Grade |\n| --- | --- | --- |\n| `merlean_flow:lite` | NL-first exploration, parallel route scouting, adversarial `skeptic` debate, and optional targeted Seele Lean certificates | `SILVER` (structurally cannot record `GOLD`) |\n| `merlean_flow:heavy` | Phase A faithful formalization & target anchor freeze + Phase B multi-route portfolio racing, parallel READY-node `compile-fix`, `explore` scout, cold-start `auditor` checks, and `GOLD` gate | `GOLD` |\n| `merlean_flow:formalize` | Extract a supplied NL proof/paper into `PlanStore` and close the full dependency cone in Lean 4 | `GOLD` |\n| `merlean_flow:prove` | Fill `sorry`/`admit` in existing Lean 4 files while preserving frozen theorem signatures | `GOLD` |\n| `merlean_flow:translate` | Statement-only Lean 4 translation with back-translation & vacuity audit | `UNGRADED` (explicitly unproved) |\n| `merlean_flow:paper_writing` | Isolated manuscript composition, `-vN` refinement, and read-only audit preserving recorded grades and declared conditions | Preserves recorded grade |\n\n## Zero-Config 4-Tier Seele Runtime\n\nEvery Lean-backed entrypoint boots or connects to Seele automatically via its standard CLI protocol (`seele manager start`, `seele worker start --join <endpoint>`, `seele build [--force] --json <PATH>`, `seele search [-k N] --json [--] <QUERY>`, `SEELE_ENDPOINT`, `SEELE_ACCOUNT`):\n\n1. **Tier 1 (Existing cluster)**: Connects directly if `seele_endpoint` or `SEELE_ENDPOINT` is set.\n2. **Tier 2 (Multi-node `EnvPool`)**: If `-e seele_pool=...` is provided, acquires 1 manager node + `seele_workers` worker nodes and releases them cleanly on exit.\n3. **Tier 3 (Single `SeeleNode`)**: If `-e seele=...` is provided, runs manager + worker on that node.\n4. **Tier 4 (Local ephemeral scratch)**: With no `-e` flags, starts an ephemeral manager + local worker on a `unix://` socket inside `workspace.derive_scratch(\"seele\")`.\n\n## Development & Testing\n\n```bash\nuv sync\nuv run ruff check .\nuv run ruff format --check .\nuv run pytest -q\n```\n\n## License\n\nApache-2.0. See [LICENSE](LICENSE).\n",
+      "readmeDir": "",
+      "installCmd": "hmz flow install merlean_flow",
+      "runCmd": "hmz exec -f merlean_flow \"your task\""
     },
     {
       "id": "ralph_loop",
@@ -175,7 +295,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "topics": [],
-      "updatedAt": "2026-12-23T10:57:16Z",
+      "updatedAt": "2026-12-23T10:58:01Z",
       "readme": "# ralph_loop\n\nThe Ralph loop as an hmz flow: the task again and again, a fresh session every round, until the budget is spent.\n\nOne agent is given the task again and again, each round in a session of its own, so what one\nround leaves the next is the repository and nothing else. It is the `ralph_loop` that\n[FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → ralph_loop** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.2.0#ralph_loop ...\n```\n\n## Usage\n\n```text\n❯ $ralph_loop the task\n```\n\n```sh\nhmz exec -f ralph_loop -a agent=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `agent` | nothing | Takes every round. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe budget: the turn that finds it spent ends the run. A turn that fails ends the run with that\nfailure, once hmz has retried what could be retried.\n\n### Picking it up\n\nThere is nothing to pick up. The repository is all a Ralph loop keeps, so running it again is\ncarrying it on.\n\nAnother flow can call it by ref, `load(\"ralph_loop\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `ralph_loop/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `ralph_loop-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
       "readmeDir": "ralph_loop",
       "installCmd": "hmz flow install ralph_loop",
@@ -220,7 +340,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "topics": [],
-      "updatedAt": "2026-12-23T10:57:16Z",
+      "updatedAt": "2026-12-23T10:58:01Z",
       "readme": "# rlar\n\nRLAR as an hmz flow: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done.\n\nAn actor works on the task in one session. After each of its turns a fresh reviewer is told the\ntask and what the actor said, reads the repository, and either says the task is done or writes\nthe review that becomes the actor's next prompt, word for word. It is the `rlar` that\n[FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → rlar** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@rlar-v0.2.0#rlar ...\n```\n\n## Usage\n\n```text\n❯ $rlar the task\n```\n\n```sh\nhmz exec -f rlar -a actor=claude/claude-opus-5:high \\\n    -a reviewer=codex/gpt-5.6-sol:high \\\n    -p budget.cost=20 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `actor` | nothing | Does the work, in one session. |\n| `reviewer` | nothing | Reads each round in a fresh session. Carries the flow's `review-notes` skill. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe reviewer saying the task is completely and correctly done, or the budget being spent. A turn\nthat fails ends the run with that failure. The run finishes on the last review: what was built\nand how it was checked.\n\n### Picking it up\n\nThe last review is kept, so `--resume` hands a fresh actor that review to pick up from.\n\nAnother flow can call it by ref, `load(\"rlar\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `rlar/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `rlar-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
       "readmeDir": "rlar",
       "installCmd": "hmz flow install rlar",
@@ -316,7 +436,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "topics": [],
-      "updatedAt": "2026-12-23T10:57:16Z",
+      "updatedAt": "2026-12-23T10:58:01Z",
       "readme": "# stateful_ralph\n\nThe Ralph loop with memory, as an hmz flow: the task again and again in one session that remembers every round.\n\nOne agent is given the task again and again in one session, so every round remembers the rounds\nbefore it. It is the `stateful_ralph` that [FlowBench](https://humanfia.ai/flowbench/) scores;\n[ralph_loop](../ralph_loop/README.md) is the same loop with a fresh session\nevery round.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → stateful_ralph** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@stateful_ralph-v0.2.0#stateful_ralph ...\n```\n\n## Usage\n\n```text\n❯ $stateful_ralph the task\n```\n\n```sh\nhmz exec -f stateful_ralph -a agent=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `agent` | nothing | Takes every round, in one session. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe budget: the turn that finds it spent ends the run. A turn that fails ends the run with that\nfailure, once hmz has retried what could be retried.\n\n### Picking it up\n\nThe session is kept after every round, so `--resume` carries the conversation on from the last\nround that finished.\n\nAnother flow can call it by ref, `load(\"stateful_ralph\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `stateful_ralph/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `stateful_ralph-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
       "readmeDir": "stateful_ralph",
       "installCmd": "hmz flow install stateful_ralph",
