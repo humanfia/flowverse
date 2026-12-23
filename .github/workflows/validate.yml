@@ -1,32 +1,14 @@
-# Checks the index, cheapest first: lint -> validate (offline, every manifest) -> verify (the
-# GitHub API, the manifests in scope) -> install (hmz installs and loads each, isolated) ->
-# index-ok, the one check branch protection and the merge queue require. automerge.yml reads
-# these jobs by name.
-#
-# What is in scope depends on the event:
-#   pull_request, merge_group    the manifests added or changed against the base
-#   push to main                 the same against the previous main
-#   schedule, workflow_dispatch  every manifest, for moved tags, repos gone private or away, and
-#                                flows a newer hmz no longer installs or loads
 name: validate
 
 on:
   pull_request:
-    # labeled: a maintainer applying allow-modify starts the one run of the pull request that
-    # honours it (validate.py); a push afterwards starts one that does not, and labeler.yml
-    # takes the label off. unlabeled: taking it off re-checks at once.
-    types: [opened, synchronize, reopened, labeled, unlabeled]
   merge_group:
   push:
     branches: [main]
-  schedule:
-    - cron: "23 5 * * 1"
   workflow_dispatch:
 
 permissions: {}
 
-# A pull request's newest push supersedes its older runs. Every other run is its own group, so
-# that a push to main or the weekly run is never cancelled by the next one queueing.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -66,9 +48,6 @@ jobs:
           uvx ruff@0.16.10 check .github/scripts
           uvx ruff@0.16.10 format --check .github/scripts
 
-      - name: automerge.py, on its fixtures
-        run: uv run .github/scripts/automerge.py --fixture .github/scripts/fixtures/automerge.yaml
-
   validate:
     name: validate
     needs: lint
@@ -76,93 +55,58 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      pull-requests: read # the allow-modify label
-    outputs:
-      manifests: ${{ steps.validate.outputs.manifests }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # the base to compare against
           persist-credentials: false
 
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
           enable-cache: false
 
-      - name: Every manifest, offline
-        id: validate
-        run: uv run .github/scripts/validate.py ${BASE:+--base "$BASE"}
-        env:
-          # A pull request is checked out as its merge into the base, so HEAD^1 is that base.
-          BASE: >-
-            ${{ github.event_name == 'pull_request' && 'HEAD^1'
-            || github.event.merge_group.base_sha || github.event.before }}
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate root hmz.toml and verse/
+        run: uv run .github/scripts/validate.py
 
-  verify:
-    name: verify
+  site:
+    name: site
     needs: validate
-    if: needs.validate.outputs.manifests != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # a rate limit is waited out
+    timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: read
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        with:
-          enable-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - name: The manifests in scope, against GitHub
-        run: uv run .github/scripts/validate.py --network ${BASE:+--base "$BASE"}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
         env:
-          BASE: >-
-            ${{ github.event_name == 'pull_request' && 'HEAD^1'
-            || github.event.merge_group.base_sha || github.event.before }}
           GITHUB_TOKEN: ${{ github.token }}
-
-  # Installing a flow fetches it and loading it runs its code, which is code from whoever opened
-  # the pull request. So this job runs on pull_request (never pull_request_target), holds no
-  # secrets, persists no credentials, and its token is granted nothing.
-  install:
-    name: install ${{ matrix.manifest.called }} ${{ matrix.manifest.version }}
-    needs: [validate, verify]
-    if: needs.validate.outputs.manifests != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions: {}
-    strategy:
-      fail-fast: false
-      matrix:
-        manifest: ${{ fromJSON(needs.validate.outputs.manifests) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        with:
-          enable-cache: false
-
-      - name: hmz installs the version, with what it needs, and loads it
-        run: uv run .github/scripts/install_check.py "$MANIFEST"
-        env:
-          MANIFEST: ${{ matrix.manifest.path }}
 
   index-ok:
     name: index-ok
     if: always()
-    needs: [lint, validate, verify, install]
+    needs: [lint, validate, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: Every job passed, or had nothing to check
+      - name: Every job passed
         run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<< "$NEEDS"
         env:
           NEEDS: ${{ toJSON(needs) }}

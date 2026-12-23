@@ -1,0 +1,324 @@
+{
+  "generatedAt": "2026-12-23T10:35:06.547Z",
+  "flows": [
+    {
+      "id": "continue_loop",
+      "slug": "continue-loop",
+      "name": "Continue loop",
+      "description": "The continue loop: the task once, then \"continue\" in the same session until the budget is spent.",
+      "summary": "The continue loop: the task once, then \"continue\" in the same session until the budget is spent.",
+      "owner": "humanfia",
+      "repo": "flows",
+      "repoUrl": "https://github.com/humanfia/flows",
+      "subdir": "continue_loop",
+      "official": true,
+      "latestVersion": "0.2.0",
+      "latestTag": "continue_loop-v0.2.0",
+      "ref": "continue_loop-v0.2.0",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "tag": "continue_loop-v0.2.0",
+          "commit": "ab289b21b199d307136e25706d8811c7f6ea39ba",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.0",
+          "tag": "continue_loop-v0.1.0",
+          "commit": "7aa3dbcb2e02aad191c5c7bb281ec76f2aa8f1f2",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "continue_loop",
+          "name": "Continue loop",
+          "description": "Send the task once, then keep nudging \"continue\" until the budget is spent.",
+          "function": "__init__:continue_loop"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-10T00:39:37Z",
+      "readme": "# continue_loop\n\nThe continue loop as an hmz flow: the task once, then \"continue\" in the same session until the budget is spent.\n\nOne agent, one session: the task is its first turn, and `continue` is every turn after it. It\nis the `continue_loop` that [FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → continue_loop** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@continue_loop-v0.2.0#continue_loop ...\n```\n\n## Usage\n\n```text\n❯ $continue_loop the task\n```\n\n```sh\nhmz exec -f continue_loop -a agent=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `agent` | nothing | Takes the task, then every `continue`. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe budget: the turn that finds it spent ends the run. A turn that fails ends the run with that\nfailure, once hmz has retried what could be retried.\n\n### Picking it up\n\nThere is nothing to pick up: a new run starts a new session on the task.\n\nAnother flow can call it by ref, `load(\"continue_loop\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `continue_loop/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `continue_loop-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
+      "readmeDir": "continue_loop",
+      "installCmd": "hmz flow install continue_loop",
+      "runCmd": "hmz exec -f continue_loop \"your task\""
+    },
+    {
+      "id": "flame_chase",
+      "slug": "flame-chase",
+      "name": "Flame Chase",
+      "description": "Flame-Chase and its parameterized variants as hmz flows.",
+      "summary": "Flame-Chase and its parameterized variants as hmz flows.",
+      "owner": "humanfia",
+      "repo": "flame-chase",
+      "repoUrl": "https://github.com/humanfia/flame-chase",
+      "subdir": "",
+      "official": true,
+      "latestVersion": null,
+      "latestTag": null,
+      "ref": "main",
+      "versions": [],
+      "entries": [],
+      "stars": 0,
+      "license": null,
+      "topics": [],
+      "updatedAt": "2026-12-23T10:28:45Z",
+      "readme": "",
+      "readmeDir": "",
+      "installCmd": "hmz flow install flame_chase",
+      "runCmd": "hmz exec -f flame_chase \"your task\""
+    },
+    {
+      "id": "goal",
+      "slug": "goal",
+      "name": "Goal",
+      "description": "The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent.",
+      "summary": "The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent.",
+      "owner": "humanfia",
+      "repo": "flows",
+      "repoUrl": "https://github.com/humanfia/flows",
+      "subdir": "goal",
+      "official": true,
+      "latestVersion": "0.2.0",
+      "latestTag": "goal-v0.2.0",
+      "ref": "goal-v0.2.0",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "tag": "goal-v0.2.0",
+          "commit": "ab289b21b199d307136e25706d8811c7f6ea39ba",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.0",
+          "tag": "goal-v0.1.0",
+          "commit": "3f516e5d38120ddd8d8e21bfe7955774bd568476",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "goal",
+          "name": "Goal",
+          "description": "The task set once as the agent's own goal.",
+          "function": "__init__:goal"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-10T00:39:37Z",
+      "readme": "# goal\n\nThe harness's own /goal as an hmz flow: the task set once as the agent's goal, worked until it is met or the budget is spent.\n\nOne turn, `/goal <task>`, in one session: the model keeps working until it says the goal is met.\nIt is the `goal` that [FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → goal** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@goal-v0.2.0#goal ...\n```\n\n## Usage\n\n```text\n❯ $goal the task\n```\n\n```sh\nhmz exec -f goal -a worker=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `worker` | `GoalCommandAgentMixin` | Pursues the goal. Only a harness with a goal command of its own can take the role. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe model saying the goal is met, or the budget being spent. A turn that fails ends the run with\nthat failure.\n\n### Picking it up\n\nThere is nothing to pick up: a new run sets the goal again in a new session.\n\nAnother flow can call it by ref, `load(\"goal\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `goal/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `goal-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
+      "readmeDir": "goal",
+      "installCmd": "hmz flow install goal",
+      "runCmd": "hmz exec -f goal \"your task\""
+    },
+    {
+      "id": "humanize1",
+      "slug": "humanize1",
+      "name": "humanize1",
+      "description": "PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review.",
+      "summary": "PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review.",
+      "owner": "humanfia",
+      "repo": "flows",
+      "repoUrl": "https://github.com/humanfia/flows",
+      "subdir": "humanize1",
+      "official": true,
+      "latestVersion": "0.3.0",
+      "latestTag": "humanize1-v0.3.0",
+      "ref": "humanize1-v0.3.0",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "tag": "humanize1-v0.3.0",
+          "commit": "ab289b21b199d307136e25706d8811c7f6ea39ba",
+          "prerelease": false
+        },
+        {
+          "version": "0.2.0",
+          "tag": "humanize1-v0.2.0",
+          "commit": "59e1ff74f17bac8d31ccc41330f1115f6fa314a6",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.1",
+          "tag": "humanize1-v0.1.1",
+          "commit": "4ac8dd415cc1df16f71990bda7070e93af69287f",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.0",
+          "tag": "humanize1-v0.1.0",
+          "commit": "2a0cbc778de96a1aecc687119f4622dacdd6f2e5",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "gen-idea",
+          "name": "gen-idea",
+          "description": "Opens a loose idea into a repo-grounded draft.",
+          "function": "__init__:gen_idea"
+        },
+        {
+          "key": "gen-plan",
+          "name": "gen-plan",
+          "description": "Turns a draft into a plan the writing and the reading side have converged on.",
+          "function": "__init__:gen_plan"
+        },
+        {
+          "key": "rlcr",
+          "name": "RLCR",
+          "description": "Builds the plan under review until nothing is left to say.",
+          "function": "__init__:rlcr"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-10T00:39:37Z",
+      "readme": "# humanize1\n\nPolyArch/humanize's gen-idea, gen-plan and RLCR loops as hmz flows: plan first, then build under review.\n\n[PolyArch/humanize](https://github.com/PolyArch/humanize), the Claude Code plugin\n[humanize](https://github.com/humanfia/humanize) grew out of, as three flows you run one after\nanother: `gen-idea` opens a loose idea into a draft, `gen-plan` turns the draft into a plan two\nagents agreed on, and `rlcr` builds that plan under review until nothing is left to say.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [gen-idea](#gen-idea)\n  - [gen-plan](#gen-plan)\n  - [rlcr](#rlcr)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n  - [Coming from the plugin](#coming-from-the-plugin)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → humanize1** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@humanize1-v0.3.0#humanize1:gen-idea ...\n```\n\n## Usage\n\n```text\n❯ $humanize1:gen-idea add undo and redo to the editor\n❯ $humanize1:gen-plan add undo and redo to the editor\n❯ $humanize1:rlcr build the plan\n```\n\n```sh\nhmz exec -f humanize1:gen-idea -a drafter=claude/claude-opus-5:max \\\n    -p budget.cost=10 \"add undo and redo to the editor\"\nhmz exec -f humanize1:gen-plan \\\n    -a planner=claude/claude-opus-5:max -a analyst=codex/gpt-5.6-sol:max \\\n    -p budget.cost=30 \"add undo and redo to the editor\"\nhmz exec -f humanize1:rlcr \\\n    -a builder=claude/claude-opus-5:max -a reviewer=codex/gpt-5.6-sol:max \\\n    -p budget.duration=2d,budget.cost=300 -p max=20 \"build the plan\"\n```\n\nName the phase: a bare `humanize1` is refused. Each phase is a run of its own, and what passes\nfrom one to the next is a file, the draft and then the plan. Read and edit each before you\nstart the next, and put each phase on whichever models suit it.\n\n### gen-idea\n\nOne `drafter` picks `n` different directions for the idea, explores each against this\nrepository, and writes a draft with one main direction and the rest as alternatives. It writes\nno code. The run ends when the draft is written.\n\n| Param | Default | |\n| --- | --- | --- |\n| `n` | `6` | Directions to explore, 2 to 10. |\n| `output` | blank | Where the draft goes. Blank writes a new file under `.hmz/ideas/`; a file that already exists is refused. |\n\n### gen-plan\n\nThe `analyst` first checks the draft is about this repository and lists its risks. The\n`planner` writes the plan in one session; the analyst reviews it, fresh each time, for up to\nthree rounds, stopping early once they agree or after two revisions that change nothing\nmaterial. The run ends when the plan is written.\n\nA decision the two left `PENDING` fails the run once the plan is written: answer it in the\nfile, or run `gen-plan` again with somebody at the prompt to be asked.\n\n| Param | Default | |\n| --- | --- | --- |\n| `input` | blank | The draft to plan from. Blank takes the newest in `.hmz/ideas/`. |\n| `output` | blank | Where the plan goes. Blank is `docs/plan.md`, which must not exist yet. |\n| `mode` | `discussion` | `discussion` reviews and revises; `direct` writes the plan once. |\n| `auto_start_rlcr_if_converged` | `false` | Once the two have agreed, do not put open decisions to you. |\n| `alternative_plan_language` | blank | Also write the plan translated: `zh`, `ko`, `ja`, `es`, `fr`, `de`, `pt`, `ru` or `ar`. |\n| `turn_timeout` | `3600` | Seconds one planning turn may take; `0` for no limit. |\n| `total_timeout` | `14400` | Seconds all of the planning may take; `0` for no limit. |\n| `turn_retries` | `1` | Retries of a failed or empty turn, 0 to 3. |\n\n### rlcr\n\nThe `builder` works in one session until it believes the whole plan is done. The round's checks\nrun, then a fresh `reviewer` reviews what landed, and its findings are what the builder hears\nnext. When the reviewer finds nothing left, a code review of the whole change runs, and the\nloop ends once that is clean too. `rlcr` builds the plan in `docs/plan.md`; the task on the\nline is not read.\n\n- **You are quizzed on the plan first,** if you are at the prompt: two questions the reviewer\n  writes, to check you have read what is about to be built. Under `hmz exec` or `/afk` it is\n  skipped.\n- **The builder must be `claude`, `codex` or `kimi`.** The loop's guards, which keep the\n  builder from editing the plan or its own state, work by answering its permission requests,\n  and only those backends ask.\n- **It needs a git repository.** Every review reads the work since the commit the plan was\n  fixed in.\n\n| Param | Default | |\n| --- | --- | --- |\n| `max` | `42` | Rounds before the loop stops. |\n| `plan_file` | blank | The plan to build. Blank is `docs/plan.md`. |\n| `base_branch` | blank | What the code review compares against. Blank tries the remote's default branch, then `main`, then `master`. |\n| `full_review_round` | `5` | Rounds between full checks of the work against the plan; at least 2. |\n| `codex_timeout` | `5400` | Seconds one review may take. A review that runs over counts as failed. |\n| `skip_code_review` | `false` | Finish when the build is done, without the final code review. |\n| `skip_impl` | `false` | Skip the build and go straight to the code review. |\n| `skip_quiz` | `false` | Do not quiz you on the plan. |\n| `claude_answer_codex` | `false` | The builder settles the reviewer's open questions itself, instead of asking you. |\n| `yolo` | `false` | `skip_quiz` and `claude_answer_codex` together. |\n| `track_plan_file` | `false` | The plan is tracked in git, and must stay unchanged. |\n| `push_every_round` | `false` | Push after every round. Needs a remote. |\n| `agent_teams` | `false` | The builder leads a team of agents. Needs `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` set where you start the run. |\n| `privacy` | `false` | No methodology analysis when the loop ends. |\n| `require_bitlesson_entry_for_none` | `false` | Every round must record a lesson. |\n\n### What ends it\n\n`gen-idea` and `gen-plan` end when their file is written. `rlcr` ends on the first of:\n\n- **`complete`**: the reviewer finds nothing left, and the code review is clean;\n- **`maxiter`**: `max` rounds have run;\n- **`stop`**: the reviewer calls a halt, or the loop sees it going round in circles;\n- **the [budget](https://humanfia.ai/humanize/features/allowances)**, as for every phase.\n\n### Picking it up\n\nOnly `rlcr` can be picked up. `--resume` carries on the same loop, from the round it reached,\nwith a new builder session sent that round's prompt. If the new run's params differ from the\nloop's, it says which one, and starts a loop of its own instead. The agents may change: `-a` is\nyours to choose on every run.\n\n`gen-idea` and `gen-plan` keep nothing: running one again writes another file.\n\n### Coming from the plugin\n\nEvery flag the plugin takes is a param of the phase it belongs to, under the plugin's own name.\nA run writes what the plugin writes, where the plugin writes it: `.hmz/rlcr/<timestamp>/`\nin your repository, with `state.md`, `goal-tracker.md`, and a prompt, summary and review per\nround. `humanize monitor rlcr` reads a run of this.\n\nFour things work differently:\n\n| In the plugin | Here |\n| --- | --- |\n| `codex review --base <ref>` | The reviewer is whichever agent you chose, so the code review is asked for in a prompt that asks for the same `[P0-9]` findings. |\n| `--codex-timeout` | A review that runs past it is treated as a failed review, which is where the plugin's own timeout leaves the round. |\n| `/humanize:ask-codex` | The builder cannot reach the reviewer mid-round, so it puts the question in its round summary, where the reviewer answers it. |\n| The plan quiz | Put to you only when you are at the prompt. With nobody there, it is skipped, and no reviewer turn is spent on it. |\n\nAnother flow can call a phase by ref, `load(\"humanize1:gen-plan\")` or `load(\"humanize1:rlcr\")`;\nsee [A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `humanize1/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `humanize1-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
+      "readmeDir": "humanize1",
+      "installCmd": "hmz flow install humanize1",
+      "runCmd": "hmz exec -f humanize1 \"your task\""
+    },
+    {
+      "id": "ralph_loop",
+      "slug": "ralph-loop",
+      "name": "Ralph loop",
+      "description": "The Ralph loop: the task again and again, a fresh session every round, until the budget is spent.",
+      "summary": "The Ralph loop: the task again and again, a fresh session every round, until the budget is spent.",
+      "owner": "humanfia",
+      "repo": "flows",
+      "repoUrl": "https://github.com/humanfia/flows",
+      "subdir": "ralph_loop",
+      "official": true,
+      "latestVersion": "0.2.0",
+      "latestTag": "ralph_loop-v0.2.0",
+      "ref": "ralph_loop-v0.2.0",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "tag": "ralph_loop-v0.2.0",
+          "commit": "ab289b21b199d307136e25706d8811c7f6ea39ba",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.0",
+          "tag": "ralph_loop-v0.1.0",
+          "commit": "7bd23b1b9283a6d290d6034faabde3bf1c86dd13",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "ralph_loop",
+          "name": "Ralph loop",
+          "description": "The task again and again, a fresh session every round.",
+          "function": "__init__:ralph_loop"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-10T00:39:37Z",
+      "readme": "# ralph_loop\n\nThe Ralph loop as an hmz flow: the task again and again, a fresh session every round, until the budget is spent.\n\nOne agent is given the task again and again, each round in a session of its own, so what one\nround leaves the next is the repository and nothing else. It is the `ralph_loop` that\n[FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → ralph_loop** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.2.0#ralph_loop ...\n```\n\n## Usage\n\n```text\n❯ $ralph_loop the task\n```\n\n```sh\nhmz exec -f ralph_loop -a agent=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `agent` | nothing | Takes every round. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe budget: the turn that finds it spent ends the run. A turn that fails ends the run with that\nfailure, once hmz has retried what could be retried.\n\n### Picking it up\n\nThere is nothing to pick up. The repository is all a Ralph loop keeps, so running it again is\ncarrying it on.\n\nAnother flow can call it by ref, `load(\"ralph_loop\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `ralph_loop/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `ralph_loop-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
+      "readmeDir": "ralph_loop",
+      "installCmd": "hmz flow install ralph_loop",
+      "runCmd": "hmz exec -f ralph_loop \"your task\""
+    },
+    {
+      "id": "rlar",
+      "slug": "rlar",
+      "name": "RLAR",
+      "description": "RLAR: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done.",
+      "summary": "RLAR: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done.",
+      "owner": "humanfia",
+      "repo": "flows",
+      "repoUrl": "https://github.com/humanfia/flows",
+      "subdir": "rlar",
+      "official": true,
+      "latestVersion": "0.2.0",
+      "latestTag": "rlar-v0.2.0",
+      "ref": "rlar-v0.2.0",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "tag": "rlar-v0.2.0",
+          "commit": "ab289b21b199d307136e25706d8811c7f6ea39ba",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.0",
+          "tag": "rlar-v0.1.0",
+          "commit": "7694ab04461549483ad244577e2217987a19a63b",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "rlar",
+          "name": "RLAR",
+          "description": "An actor works in one session until a fresh reviewer says the task is done.",
+          "function": "__init__:rlar"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-10T00:39:37Z",
+      "readme": "# rlar\n\nRLAR as an hmz flow: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done.\n\nAn actor works on the task in one session. After each of its turns a fresh reviewer is told the\ntask and what the actor said, reads the repository, and either says the task is done or writes\nthe review that becomes the actor's next prompt, word for word. It is the `rlar` that\n[FlowBench](https://humanfia.ai/flowbench/) scores.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → rlar** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@rlar-v0.2.0#rlar ...\n```\n\n## Usage\n\n```text\n❯ $rlar the task\n```\n\n```sh\nhmz exec -f rlar -a actor=claude/claude-opus-5:high \\\n    -a reviewer=codex/gpt-5.6-sol:high \\\n    -p budget.cost=20 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `actor` | nothing | Does the work, in one session. |\n| `reviewer` | nothing | Reads each round in a fresh session. Carries the flow's `review-notes` skill. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe reviewer saying the task is completely and correctly done, or the budget being spent. A turn\nthat fails ends the run with that failure. The run finishes on the last review: what was built\nand how it was checked.\n\n### Picking it up\n\nThe last review is kept, so `--resume` hands a fresh actor that review to pick up from.\n\nAnother flow can call it by ref, `load(\"rlar\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `rlar/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `rlar-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
+      "readmeDir": "rlar",
+      "installCmd": "hmz flow install rlar",
+      "runCmd": "hmz exec -f rlar \"your task\""
+    },
+    {
+      "id": "stateful_ralph",
+      "slug": "stateful-ralph",
+      "name": "Stateful Ralph loop",
+      "description": "The Ralph loop with memory: the task again and again in one session that remembers every round.",
+      "summary": "The Ralph loop with memory: the task again and again in one session that remembers every round.",
+      "owner": "humanfia",
+      "repo": "flows",
+      "repoUrl": "https://github.com/humanfia/flows",
+      "subdir": "stateful_ralph",
+      "official": true,
+      "latestVersion": "0.2.0",
+      "latestTag": "stateful_ralph-v0.2.0",
+      "ref": "stateful_ralph-v0.2.0",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "tag": "stateful_ralph-v0.2.0",
+          "commit": "ab289b21b199d307136e25706d8811c7f6ea39ba",
+          "prerelease": false
+        },
+        {
+          "version": "0.1.0",
+          "tag": "stateful_ralph-v0.1.0",
+          "commit": "afdfaa00a7ad1b5cee313f150690372f58210ff6",
+          "prerelease": false
+        }
+      ],
+      "entries": [
+        {
+          "key": "stateful_ralph",
+          "name": "Stateful Ralph loop",
+          "description": "The task again and again, in one session that remembers.",
+          "function": "__init__:stateful_ralph"
+        }
+      ],
+      "stars": 0,
+      "license": "Apache-2.0",
+      "topics": [],
+      "updatedAt": "2026-12-10T00:39:37Z",
+      "readme": "# stateful_ralph\n\nThe Ralph loop with memory, as an hmz flow: the task again and again in one session that remembers every round.\n\nOne agent is given the task again and again in one session, so every round remembers the rounds\nbefore it. It is the `stateful_ralph` that [FlowBench](https://humanfia.ai/flowbench/) scores;\n[ralph_loop](../ralph_loop/README.md) is the same loop with a fresh session\nevery round.\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n  - [What ends it](#what-ends-it)\n  - [Picking it up](#picking-it-up)\n- [Maintainers](#maintainers)\n- [Contributing](#contributing)\n- [License](#license)\n\n## Install\n\nYou need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go to\n**Flowverses → official → stateful_ralph** and **Install** it.\n\nTo run a release without installing it, name it by its git ref:\n\n```sh\nhmz exec -f git+https://github.com/humanfia/flows@stateful_ralph-v0.2.0#stateful_ralph ...\n```\n\n## Usage\n\n```text\n❯ $stateful_ralph the task\n```\n\n```sh\nhmz exec -f stateful_ralph -a agent=claude/claude-opus-5:high \\\n    -p budget.cost=5 \"the task\"\n```\n\n| Role | Needs | |\n| --- | --- | --- |\n| `agent` | nothing | Takes every round, in one session. |\n\nThe flow takes no params of its own.\n\n### What ends it\n\nThe budget: the turn that finds it spent ends the run. A turn that fails ends the run with that\nfailure, once hmz has retried what could be retried.\n\n### Picking it up\n\nThe session is kept after every round, so `--resume` carries the conversation on from the last\nround that finished.\n\nAnother flow can call it by ref, `load(\"stateful_ralph\")`; see\n[A flow that calls a flow](https://humanfia.ai/humanize/weaver/calling-flows).\n\n## Maintainers\n\n[@futrime](https://github.com/futrime), as listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).\n\n## Contributing\n\nIssues and pull requests are welcome. The flow is the `stateful_ralph/` directory; its tests are in\n`tests/`. With [uv](https://docs.astral.sh/uv/):\n\n```sh\nuv sync\nuv run ruff check\nuv run ruff format --check\nuv run pytest\n```\n\nCI runs the same on every pull request. A release is a `stateful_ralph-vX.Y.Z` tag on `main`: hmz\nusers see it once they fetch the official flowverse, whose flow-ref in\n[humanfia/flowverse](https://github.com/humanfia/flowverse) takes this repository's tags\nfor versions.\n\n## License\n\n[Apache-2.0](../LICENSE) © Humanfia\n",
+      "readmeDir": "stateful_ralph",
+      "installCmd": "hmz flow install stateful_ralph",
+      "runCmd": "hmz exec -f stateful_ralph \"your task\""
+    }
+  ]
+}

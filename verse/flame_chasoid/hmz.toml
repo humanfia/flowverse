@@ -1,6 +1,0 @@
-format = "0"
-type = "ref"
-
-[ref]
-of = "flow"
-url = "git+https://github.com/humanfia/flows#flame_chasoid"
